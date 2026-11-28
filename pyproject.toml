@@ -1,0 +1,17 @@
+[project]
+name = "audio2face-mojo"
+version = "0.1.0"
+description = "Tiny audio -> ARKit blendshape network distilled from Audio2Face-3D, running in Mojo"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+dependencies = ["torch>=2.5", "numpy", "scipy", "soundfile", "pyarrow", "matplotlib", "pillow",
+                "mojo-torch @ git+https://github.com/lee101/mojo-torch"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.setuptools]
+packages = ["a2f"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
