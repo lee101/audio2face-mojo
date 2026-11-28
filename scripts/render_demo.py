@@ -58,9 +58,9 @@ def draw_face(bs, t):
         inner = g(bs, "browInnerUp", t)
         outer = g(bs, f"browOuterUp{side}", t)
         down = g(bs, f"browDown{side}", t)
-        by = ey - 24 - 10 * inner + 8 * down
-        bo = ey - 22 - 10 * outer + 6 * down
-        d.line([(ex - sx * 4 * 0 - sx * -16, by), (ex + sx * 18, bo)], fill=(90, 60, 40), width=5)
+        by = ey - 22 - 30 * inner + 14 * down  # inner end (towards the nose)
+        bo = ey - 22 - 30 * outer + 8 * down  # outer end
+        d.line([(ex - sx * 16, by), (ex + sx * 18, bo)], fill=(90, 60, 40), width=5)
     # nose
     sneer = 0.5 * (g(bs, "noseSneerLeft", t) + g(bs, "noseSneerRight", t))
     d.line([(cx, cy - 18), (cx - 8, cy + 14 - 3 * sneer), (cx + 6, cy + 16 - 3 * sneer)], fill=(150, 100, 80), width=3)
@@ -75,11 +75,13 @@ def draw_face(bs, t):
     press = 0.5 * (g(bs, "mouthPressLeft", t) + g(bs, "mouthPressRight", t))
     close = g(bs, "mouthClose", t)
     my = cy + 50
-    half_w = 30 * (1 + 0.45 * smile + 0.35 * stretch - 0.45 * pucker - 0.3 * funnel)
-    open_lo = 4 + 46 * jaw + 14 * lower - 10 * close
-    open_hi = 2 + 10 * upper + 6 * funnel
-    lip = max(2, 6 - 4 * press)
-    corner_lift = 10 * smile
+    # gains are calibrated for Audio2Face-3D (James) output, whose weights are
+    # small (jawOpen rarely exceeds ~0.3)
+    half_w = 30 * (1 + 1.5 * smile + 0.8 * stretch - 2.2 * pucker - 1.5 * funnel)
+    open_lo = 3 + 120 * jaw + 25 * lower - 20 * close
+    open_hi = 1 + 35 * upper + 25 * funnel
+    lip = max(2, 6 - 10 * press)
+    corner_lift = 40 * smile
     top = [(cx - half_w, my - corner_lift), (cx, my - open_hi), (cx + half_w, my - corner_lift)]
     bot = [(cx + half_w, my - corner_lift), (cx, my + open_lo), (cx - half_w, my - corner_lift)]
     pts = _curve(top) + _curve(bot)

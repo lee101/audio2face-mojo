@@ -1,0 +1,105 @@
+{
+  "best": {
+    "mean_ms": 2.7313699999999996,
+    "median_ms": 2.73,
+    "min_ms": 2.679,
+    "MM_MR": 6,
+    "MM_NV": 2,
+    "MV_NV": 8,
+    "build_s": 4.8
+  },
+  "metric": "median_ms",
+  "iters": 200,
+  "results": [
+    {
+      "mean_ms": 8.51693,
+      "median_ms": 7.906,
+      "min_ms": 6.033,
+      "MM_MR": 2,
+      "MM_NV": 2,
+      "MV_NV": 8,
+      "build_s": 23.6
+    },
+    {
+      "mean_ms": 6.738064999999998,
+      "median_ms": 6.475,
+      "min_ms": 4.48,
+      "MM_MR": 2,
+      "MM_NV": 4,
+      "MV_NV": 8,
+      "build_s": 8.2
+    },
+    {
+      "mean_ms": 8.245450000000002,
+      "median_ms": 7.889,
+      "min_ms": 6.15,
+      "MM_MR": 4,
+      "MM_NV": 1,
+      "MV_NV": 8,
+      "build_s": 9.9
+    },
+    {
+      "mean_ms": 4.504689999999999,
+      "median_ms": 4.435,
+      "min_ms": 4.191,
+      "MM_MR": 4,
+      "MM_NV": 2,
+      "MV_NV": 8,
+      "build_s": 9.0
+    },
+    {
+      "mean_ms": 2.766745,
+      "median_ms": 2.773,
+      "min_ms": 2.52,
+      "MM_MR": 4,
+      "MM_NV": 4,
+      "MV_NV": 8,
+      "build_s": 5.4
+    },
+    {
+      "mean_ms": 2.7313699999999996,
+      "median_ms": 2.73,
+      "min_ms": 2.679,
+      "MM_MR": 6,
+      "MM_NV": 2,
+      "MV_NV": 8,
+      "build_s": 4.8
+    },
+    {
+      "mean_ms": 5.767809999999997,
+      "median_ms": 5.765,
+      "min_ms": 4.288,
+      "MM_MR": 8,
+      "MM_NV": 1,
+      "MV_NV": 8,
+      "build_s": 8.1
+    },
+    {
+      "mean_ms": 2.812644999999998,
+      "median_ms": 2.774,
+      "min_ms": 2.653,
+      "MM_MR": 8,
+      "MM_NV": 2,
+      "MV_NV": 8,
+      "build_s": 6.0
+    },
+    {
+      "mean_ms": 3.5072649999999976,
+      "median_ms": 3.415,
+      "min_ms": 3.072,
+      "MM_MR": 6,
+      "MM_NV": 2,
+      "MV_NV": 2,
+      "build_s": 4.7
+    },
+    {
+      "mean_ms": 3.52644,
+      "median_ms": 3.46,
+      "min_ms": 3.067,
+      "MM_MR": 6,
+      "MM_NV": 2,
+      "MV_NV": 4,
+      "build_s": 4.9
+    }
+  ]
+}

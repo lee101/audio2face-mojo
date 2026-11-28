@@ -1,0 +1,4 @@
+audio_s 2.5025 frames 126 chunk_ms 40.0 steps 63
+step_ms mean 0.2854920634920635 median 0.282 p99 0.357 max 0.357
+rtf 0.007195204795204795 x_realtime 138.9814506275686
+algorithmic_latency_ms 112.5 worst_case_latency_ms 112.857

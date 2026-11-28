@@ -1,0 +1,105 @@
+{
+  "best": {
+    "mean_ms": 0.5792400000000005,
+    "median_ms": 0.515,
+    "min_ms": 0.489,
+    "MM_MR": 2,
+    "MM_NV": 4,
+    "MV_NV": 2,
+    "build_s": 33.3
+  },
+  "metric": "median_ms",
+  "iters": 200,
+  "results": [
+    {
+      "mean_ms": 0.7253700000000001,
+      "median_ms": 0.551,
+      "min_ms": 0.491,
+      "MM_MR": 2,
+      "MM_NV": 2,
+      "MV_NV": 8,
+      "build_s": 10.9
+    },
+    {
+      "mean_ms": 0.8825299999999998,
+      "median_ms": 0.525,
+      "min_ms": 0.467,
+      "MM_MR": 2,
+      "MM_NV": 4,
+      "MV_NV": 8,
+      "build_s": 39.0
+    },
+    {
+      "mean_ms": 1.9020900000000003,
+      "median_ms": 0.818,
+      "min_ms": 0.488,
+      "MM_MR": 4,
+      "MM_NV": 1,
+      "MV_NV": 8,
+      "build_s": 29.8
+    },
+    {
+      "mean_ms": 3.084395,
+      "median_ms": 0.851,
+      "min_ms": 0.482,
+      "MM_MR": 4,
+      "MM_NV": 2,
+      "MV_NV": 8,
+      "build_s": 42.2
+    },
+    {
+      "mean_ms": 3.379200000000001,
+      "median_ms": 0.655,
+      "min_ms": 0.469,
+      "MM_MR": 4,
+      "MM_NV": 4,
+      "MV_NV": 8,
+      "build_s": 45.4
+    },
+    {
+      "mean_ms": 1.248905,
+      "median_ms": 0.777,
+      "min_ms": 0.472,
+      "MM_MR": 6,
+      "MM_NV": 2,
+      "MV_NV": 8,
+      "build_s": 83.2
+    },
+    {
+      "mean_ms": 1.2474300000000003,
+      "median_ms": 0.583,
+      "min_ms": 0.417,
+      "MM_MR": 8,
+      "MM_NV": 1,
+      "MV_NV": 8,
+      "build_s": 23.7
+    },
+    {
+      "mean_ms": 2.4093349999999996,
+      "median_ms": 0.758,
+      "min_ms": 0.544,
+      "MM_MR": 8,
+      "MM_NV": 2,
+      "MV_NV": 8,
+      "build_s": 106.4
+    },
+    {
+      "mean_ms": 0.5792400000000005,
+      "median_ms": 0.515,
+      "min_ms": 0.489,
+      "MM_MR": 2,
+      "MM_NV": 4,
+      "MV_NV": 2,
+      "build_s": 33.3
+    },
+    {
+      "mean_ms": 0.8086699999999999,
+      "median_ms": 0.55,
+      "min_ms": 0.453,
+      "MM_MR": 2,
+      "MM_NV": 4,
+      "MV_NV": 4,
+      "build_s": 9.8
+    }
+  ]
+}

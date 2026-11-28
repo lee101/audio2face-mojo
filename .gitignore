@@ -10,3 +10,7 @@ build/
 !docs/*.gif
 !docs/*.png
 mojo/net/example_inputs.bin
+mojo/*/example_inputs.bin
+mojo/net/a2f_net
+mojo/net_stream/a2f_stream_step
+mojo/*/.autotune*

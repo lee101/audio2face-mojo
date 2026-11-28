@@ -1,0 +1,6 @@
+audio_s 2.5025 frames 126 fps 50.0
+mel_ms 0.428 net_ms 1.659 total_ms 2.087
+rtf 0.0008339660339660341 x_realtime 1199.089602299952
+per_frame_us 16.563492063492063 lookahead_ms 92.5
+load_ms 2.639
+wrote samples/sample_blendshapes.csv

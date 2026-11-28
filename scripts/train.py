@@ -91,6 +91,10 @@ def main():
     args = ap.parse_args()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
+    try:  # store a repo-relative path in checkpoints
+        args.out = str(out.resolve().relative_to(ROOT))
+    except ValueError:
+        pass
     torch.manual_seed(0)
     rng = np.random.default_rng(0)
     if args.threads:

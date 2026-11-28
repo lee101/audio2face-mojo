@@ -1,0 +1,207 @@
+{
+  "name": "a2f_net",
+  "model": "A2FNet",
+  "inputs": [
+    {
+      "name": "mel",
+      "shape": [
+        1,
+        64,
+        null
+      ],
+      "dtype": "float32"
+    }
+  ],
+  "outputs": [
+    {
+      "shape": [
+        1,
+        null,
+        52
+      ]
+    }
+  ],
+  "aten_ops": {
+    "add.Tensor": 1,
+    "conv1d.default": 3,
+    "div.Tensor": 1,
+    "gelu.default": 3,
+    "linear.default": 1,
+    "new_zeros.default": 1,
+    "pad.default": 1,
+    "rnn_layer.default": 1,
+    "select.int": 2,
+    "slice.Tensor": 1,
+    "sub.Tensor": 1,
+    "transpose.int": 1
+  },
+  "op_blocks": [
+    "binary",
+    "conv1d",
+    "gelu",
+    "gemm",
+    "gru",
+    "linear",
+    "pad",
+    "permute",
+    "rnn_common",
+    "slice",
+    "unary_map"
+  ],
+  "op_families": {
+    "activation": [
+      "unary_map",
+      "gelu"
+    ],
+    "conv": [
+      "conv1d"
+    ],
+    "elementwise": [
+      "binary"
+    ],
+    "linear": [
+      "gemm",
+      "linear"
+    ],
+    "rnn": [
+      "rnn_common",
+      "gru"
+    ],
+    "shape": [
+      "permute",
+      "slice",
+      "pad"
+    ]
+  },
+  "op_source_lines": 718,
+  "parameters": 278324,
+  "weights_file_bytes": 1113677,
+  "weights": [
+    {
+      "field": "w0",
+      "source": "mel_mean",
+      "shape": [
+        1,
+        64,
+        1
+      ],
+      "embedded": false
+    },
+    {
+      "field": "w1",
+      "source": "mel_std",
+      "shape": [
+        1,
+        64,
+        1
+      ],
+      "embedded": false
+    },
+    {
+      "field": "w2",
+      "source": "c1.weight",
+      "shape": [
+        128,
+        64,
+        5
+      ],
+      "embedded": false
+    },
+    {
+      "field": "w3",
+      "source": "c1.bias",
+      "shape": [
+        128
+      ],
+      "embedded": false
+    },
+    {
+      "field": "w4",
+      "source": "c2.weight",
+      "shape": [
+        128,
+        128,
+        5
+      ],
+      "embedded": false
+    },
+    {
+      "field": "w5",
+      "source": "c2.bias",
+      "shape": [
+        128
+      ],
+      "embedded": false
+    },
+    {
+      "field": "w6",
+      "source": "c3.weight",
+      "shape": [
+        128,
+        128,
+        3
+      ],
+      "embedded": false
+    },
+    {
+      "field": "w7",
+      "source": "c3.bias",
+      "shape": [
+        128
+      ],
+      "embedded": false
+    },
+    {
+      "field": "w8",
+      "source": "gru.weight_ih_l0^T",
+      "shape": [
+        128,
+        384
+      ],
+      "embedded": false
+    },
+    {
+      "field": "w9",
+      "source": "gru.weight_hh_l0^T",
+      "shape": [
+        128,
+        384
+      ],
+      "embedded": false
+    },
+    {
+      "field": "w10",
+      "source": "gru.bias_ih_l0",
+      "shape": [
+        384
+      ],
+      "embedded": false
+    },
+    {
+      "field": "w11",
+      "source": "gru.bias_hh_l0",
+      "shape": [
+        384
+      ],
+      "embedded": false
+    },
+    {
+      "field": "w12",
+      "source": "head.weight^T",
+      "shape": [
+        128,
+        52
+      ],
+      "embedded": false
+    },
+    {
+      "field": "w13",
+      "source": "head.bias",
+      "shape": [
+        52
+      ],
+      "embedded": false
+    }
+  ],
+  "torch_version": "2.15.0"
+}
