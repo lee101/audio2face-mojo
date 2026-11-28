@@ -47,7 +47,7 @@ NVIDIA's own sample training set for the Audio2Face-3D training framework
 is **gated**: downloading it requires accepting the NVIDIA Audio2Face Sample
 Data License and submitting contact information (anonymous requests get
 `401 GatedRepo`), and that license limits use to the NVIDIA Audio2Face project.
-I did not accept it on the user's behalf, so this repo does not use it.
+This project was built without accepting that license, so it does not use that data.
 
 Instead the student is trained on **teacher labels produced by NVIDIA
 Audio2Face-3D itself**:
