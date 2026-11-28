@@ -52,7 +52,7 @@ def main():
         mojo = mojo_torch.find_mojo()
         (ROOT / "build").mkdir(exist_ok=True)
         for prog, net in (("a2f", args.out), ("mel_dump", args.out), ("a2f_stream", args.stream_out)):
-            cmd = [mojo, "build", "-O3", "-I", str(ROOT / "mojo"), "-I", net,
+            cmd = [mojo, "build", "-O3", "-I", str(ROOT / "mojo"), "-I", str(ROOT / "mojo" / "third_party"), "-I", net,
                    str(ROOT / "mojo" / f"{prog}.mojo"), "-o", str(ROOT / "build" / prog)]
             r = subprocess.run(cmd, capture_output=True, text=True)
             if r.returncode != 0:

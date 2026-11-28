@@ -231,6 +231,23 @@ python scripts/evaluate.py                   # -> results/metrics.json
 python scripts/export_mojo.py && pytest
 ```
 
+## FFT backend translated from C (kissfft via c-to-mojo)
+
+`mojo/third_party/kissfft/` is [kissfft](https://github.com/mborgerding/kissfft) (BSD-3), translated from C to
+Mojo by [c-to-mojo](https://github.com/lee101/c-to-mojo) with `-D kiss_fft_scalar=double`, unmodified (see
+`mojo/third_party/kissfft_coverage.md`: 100% of items emitted). `mojo/audio/fft_kiss.mojo` wraps it behind the
+same `power()` interface as the hand-written FFT, and `mojo/audio/fft_select.mojo` picks one at compile time:
+
+```bash
+mojo build -O3 -D A2F_KISSFFT -I mojo -I mojo/third_party -I mojo/net mojo/a2f.mojo -o build/a2f_kiss
+```
+
+On `samples/sample.wav` the two backends give **bit-identical blendshapes** (max |diff| = 0.0). The mel features
+match the Python reference to 9.5e-7 with either backend, and the mel stage takes 0.46 ms (kissfft) against
+0.48 ms (hand-written radix-2).
+To regenerate the translation:
+`python3 -m c2mojo kiss_fft.c kiss_fftr.c -D kiss_fft_scalar=double --pkg kissfft -o <dir>`.
+
 ## Limitations
 
 * **It imitates a teacher, not a face.** Every label is Audio2Face-3D-v2.3.1

@@ -4,7 +4,8 @@
 from std.math import cos, log, log10, pi
 from std.memory.alloc import unsafe_alloc
 from std.memory import unsafe_memset_zero
-from audio.fft import RealFFT, FPtr
+from audio.fft import FPtr
+from audio.fft_select import SelectedFFT
 
 comptime SR = 16000
 comptime HOP = 160
@@ -30,7 +31,7 @@ def num_frames(n_samples: Int) -> Int:
 
 
 struct LogMel(Movable):
-    var fft: RealFFT
+    var fft: SelectedFFT
     var window: FPtr  # [WIN]
     var fb: FPtr  # dense [NMELS, NBINS] filterbank (row per mel band)
     var lo: List[Int]  # first non-zero bin per band
@@ -39,7 +40,7 @@ struct LogMel(Movable):
     var power: FPtr  # scratch [NBINS]
 
     def __init__(out self):
-        self.fft = RealFFT(NFFT)
+        self.fft = SelectedFFT(NFFT)
         self.window = unsafe_alloc[Float32](WIN)
         self.fb = unsafe_alloc[Float32](NMELS * NBINS)
         self.frame = unsafe_alloc[Float32](NFFT)
